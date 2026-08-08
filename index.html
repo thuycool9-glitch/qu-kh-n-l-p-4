@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>V1 → V2 Past Simple Adventure | Grade 4</title>
+<style>
+:root{
+  --jungle-dark:#0b3d2e;
+  --jungle-mid:#0f5443;
+  --jungle-deep:#08281e;
+  --leaf:#2f9e6f;
+  --leaf-light:#6bd39a;
+  --parchment:#f6e8c4;
+  --parchment-dark:#e3c98d;
+  --parchment-edge:#c9a862;
+  --amber:#e8871e;
+  --amber-dark:#c76d0f;
+  --ruby:#d64550;
+  --ruby-dark:#a8323b;
+  --gold:#ffc94a;
+  --ink:#2b1d0e;
+  --white:#fffaf0;
+  --sky:#eaf7ef;
+  --shadow: 0 10px 0 rgba(0,0,0,.18);
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:-apple-system,"Segoe UI",Verdana,Arial,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 700px at 15% -10%, #1a6b52 0%, transparent 60%),
+    radial-gradient(1000px 600px at 110% 10%, #14573f 0%, transparent 55%),
+    linear-gradient(180deg, var(--jungle-mid) 0%, var(--jungle-dark) 55%, var(--jungle-deep) 100%);
+  overflow-x:hidden;
+}
+h1,h2,h3,.display{
+  font-family:"Arial Rounded MT Bold","Segoe UI Rounded",-apple-system,"Trebuchet MS",Arial,sans-serif;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+button{font-family:inherit;cursor:pointer;}
+.hidden{display:none !important;}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
+
+/* ===== leaf/vine decorative border ===== */
+.vine-top, .vine-bottom{
+  height:14px;width:100%;
+  background:
+    repeating-linear-gradient(90deg, var(--leaf) 0 18px, var(--leaf-light) 18px 24px, transparent 24px 30px);
+  opacity:.55;
+}
+
+/* ===== SCREENS ===== */
+.screen{display:none;min-height:100vh;padding:20px 16px 40px;flex-direction:column;align-items:center;animation:fadein .35s ease;}
+.screen.active{display:flex;}
+@keyframes fadein{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.container{width:100%;max-width:760px;display:flex;flex-direction:column;align-items:center;}
+
+/* ===== parchment card ===== */
+.parchment{
+  background:linear-gradient(180deg, var(--parchment) 0%, var(--parchment-dark) 100%);
+  border:4px solid var(--parchment-edge);
+  border-radius:22px;
+  box-shadow:var(--shadow), inset 0 0 40px rgba(150,110,40,.15);
+  padding:22px;
+  position:relative;
+}
+.parchment::before{
+  content:"";position:absolute;inset:8px;border:2px dashed rgba(120,80,20,.25);border-radius:14px;pointer-events:none;
+}
+
+/* ===== HOME ===== */
+.eyebrow{
+  color:var(--gold);
+  font-weight:700;
+  letter-spacing:3px;
+  font-size:13px;
+  margin-bottom:6px;
+  text-shadow:0 2px 0 rgba(0,0,0,.3);
+}
+.home-title{
+  text-align:center;
+  color:var(--white);
+  margin:6px 0 0;
+}
+.home-title .big{
+  font-size:clamp(46px,10vw,84px);
+  line-height:1;
+  color:var(--gold);
+  text-shadow: 0 3px 0 var(--amber-dark), 0 8px 18px rgba(0,0,0,.45);
+  display:block;
+}
+.home-title .sub{
+  display:block;
+  font-size:clamp(18px,3.6vw,26px);
+  color:var(--leaf-light);
+  margin-top:6px;
+  letter-spacing:2px;
+}
+.home-grade{
+  margin-top:10px;
+  color:var(--sky);
+  background:rgba(0,0,0,.25);
+  padding:5px 16px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:700;
+}
+.compass{
+  font-size:80px;
+  margin:22px 0 6px;
+  animation:spin 9s linear infinite;
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,.4));
+}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.badge-100{
+  background:linear-gradient(180deg,var(--gold),var(--amber));
+  color:var(--ink);
+  font-weight:800;
+  padding:8px 18px;
+  border-radius:14px;
+  border:3px solid var(--amber-dark);
+  box-shadow:0 5px 0 var(--amber-dark);
+  margin:14px 0 26px;
+  font-size:15px;
+  letter-spacing:1px;
+}
+.menu{display:flex;flex-direction:column;gap:14px;width:100%;max-width:420px;}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  font-size:18px;font-weight:800;
+  padding:16px 20px;
+  border-radius:16px;
+  border:3px solid var(--amber-dark);
+  background:linear-gradient(180deg,#ffb246,var(--amber));
+  color:var(--ink);
+  box-shadow:0 6px 0 var(--amber-dark);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--amber-dark);}
+.btn.secondary{
+  background:linear-gradient(180deg,#4fc98a,var(--leaf));
+  border-color:#1f6e4c;
+  box-shadow:0 6px 0 #1f6e4c;
+  color:#0c2b1e;
+}
+.btn.secondary:active{box-shadow:0 2px 0 #1f6e4c;}
+.btn.ghost{
+  background:rgba(255,255,255,.08);
+  color:var(--white);
+  border:3px solid rgba(255,255,255,.35);
+  box-shadow:0 6px 0 rgba(0,0,0,.25);
+}
+.btn.ghost:active{box-shadow:0 2px 0 rgba(0,0,0,.25);}
+.btn.danger{
+  background:linear-gradient(180deg,#ef6b74,var(--ruby));
+  border-color:var(--ruby-dark);
+  box-shadow:0 6px 0 var(--ruby-dark);
+  color:var(--white);
+}
+.btn.danger:active{box-shadow:0 2px 0 var(--ruby-dark);}
+.btn.small{padding:10px 16px;font-size:14px;border-radius:12px;box-shadow:0 4px 0 var(--amber-dark);}
+.btn.small:active{box-shadow:0 1px 0 var(--amber-dark);}
+.btn[disabled]{opacity:.5;pointer-events:none;}
+
+.topbar{
+  width:100%;max-width:760px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;
+}
+.topbar .btn{padding:8px 14px;font-size:14px;}
+
+/* ===== POPUP MODAL ===== */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(6,20,15,.68);
+  display:flex;align-items:center;justify-content:center;z-index:50;padding:16px;
+}
+.modal-overlay.hidden{display:none;}
+.modal{
+  max-width:480px;width:100%;
+  max-height:86vh;overflow-y:auto;
+}
+.modal h2{margin-top:0;color:var(--ink);text-align:center;}
+.modal-close-row{display:flex;justify-content:center;margin-top:16px;}
+.howto-line{margin:10px 0;font-size:15px;line-height:1.5;}
+.howto-example{
+  background:rgba(0,0,0,.06);
+  border-radius:10px;
+  padding:8px 12px;
+  font-weight:700;
+  display:inline-block;
+  margin:4px 6px 4px 0;
+}
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;}
+.score-cell{background:rgba(0,0,0,.06);border-radius:12px;padding:10px;text-align:center;}
+.score-cell .num{font-size:22px;font-weight:800;}
+.score-cell .lbl{font-size:11px;opacity:.75;letter-spacing:1px;}
+
+/* ===== SETUP ===== */
+.setup-title{color:var(--white);text-align:center;margin-bottom:14px;}
+.pill-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0 18px;}
+.pill{
+  padding:12px 20px;border-radius:999px;border:3px solid var(--amber-dark);
+  background:var(--white);font-weight:800;font-size:16px;color:var(--ink);
+  box-shadow:0 4px 0 var(--amber-dark);
+}
+.pill.active{background:linear-gradient(180deg,var(--gold),var(--amber));}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.08);border-radius:14px;padding:12px 16px;color:var(--white);width:100%;max-width:420px;margin-bottom:10px;font-weight:700;}
+.switch{position:relative;width:50px;height:28px;background:rgba(255,255,255,.25);border-radius:999px;border:none;}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:transform .18s ease;}
+.switch.on{background:var(--leaf);}
+.switch.on::after{transform:translateX(22px);}
+
+/* ===== LEVEL MAP ===== */
+.level-path{display:flex;flex-direction:column;align-items:center;gap:0;width:100%;max-width:420px;margin-top:6px;}
+.level-node{
+  display:flex;align-items:center;gap:14px;
+  background:var(--white);border:3px solid var(--amber-dark);border-radius:18px;
+  padding:14px 18px;width:100%;box-shadow:0 5px 0 var(--amber-dark);
+  transition:transform .12s ease;
+}
+.level-node:hover{transform:translateY(-2px);}
+.level-node:active{transform:translateY(3px);}
+.level-node .lv-icon{font-size:32px;width:50px;text-align:center;}
+.level-node .lv-text{flex:1;text-align:left;}
+.level-node .lv-text b{display:block;font-size:16px;}
+.level-node .lv-text span{font-size:12px;opacity:.7;}
+.level-connector{width:4px;height:26px;background:repeating-linear-gradient(180deg,var(--gold) 0 6px, transparent 6px 12px);}
+.level-node.boss{background:linear-gradient(180deg,#ffdca0,var(--gold));}
+
+/* ===== QUIZ HEADER ===== */
+.quiz-header{
+  width:100%;max-width:760px;display:flex;align-items:center;justify-content:space-between;
+  color:var(--white);margin-bottom:10px;flex-wrap:wrap;gap:8px;
+}
+.stat-chip{
+  display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.28);
+  padding:7px 12px;border-radius:999px;font-weight:800;font-size:14px;
+}
+.hearts span{filter:grayscale(0);}
+.hearts span.lost{filter:grayscale(1);opacity:.35;}
+.progress-wrap{width:100%;max-width:760px;margin-bottom:14px;}
+.progress-text{color:var(--sky);font-size:13px;font-weight:700;margin-bottom:6px;text-align:center;letter-spacing:1px;}
+.progress-bar-bg{background:rgba(0,0,0,.3);border-radius:999px;height:14px;overflow:hidden;border:2px solid rgba(255,255,255,.2);}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--leaf-light),var(--gold));border-radius:999px;transition:width .35s ease;}
+
+/* ===== QUESTION CARD ===== */
+.qcard{width:100%;max-width:640px;text-align:center;}
+.qtype-badge{
+  display:inline-block;padding:6px 16px;border-radius:999px;font-weight:800;font-size:12px;letter-spacing:1px;margin-bottom:12px;
+}
+.qtype-badge.regular{background:#d7f4e2;color:#146b46;border:2px solid #6bd39a;}
+.qtype-badge.irregular{background:#ffe3c9;color:#a8480a;border:2px solid var(--amber);}
+.qword{font-size:clamp(40px,11vw,64px);color:var(--ink);margin:4px 0 4px;line-height:1;}
+.qarrow{font-size:22px;color:var(--amber-dark);font-weight:800;margin-bottom:18px;}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px;}
+@media (max-width:480px){.options-grid{grid-template-columns:1fr;}}
+.opt-btn{
+  display:flex;align-items:center;gap:10px;
+  background:var(--white);border:3px solid var(--parchment-edge);border-radius:14px;
+  padding:14px 16px;font-size:17px;font-weight:700;color:var(--ink);
+  box-shadow:0 4px 0 var(--parchment-edge);
+  text-align:left;
+}
+.opt-btn .opt-letter{
+  width:30px;height:30px;border-radius:50%;background:var(--jungle-mid);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;
+}
+.opt-btn:hover:not([disabled]){transform:translateY(-2px);}
+.opt-btn:active:not([disabled]){transform:translateY(3px);box-shadow:0 1px 0 var(--parchment-edge);}
+.opt-btn.correct{background:#c8f0d6;border-color:var(--leaf);box-shadow:0 4px 0 #1f6e4c;}
+.opt-btn.correct .opt-letter{background:var(--leaf);}
+.opt-btn.wrong{background:#ffd7da;border-color:var(--ruby);box-shadow:0 4px 0 var(--ruby-dark);animation:shake .35s ease;}
+.opt-btn.wrong .opt-letter{background:var(--ruby);}
+.opt-btn[disabled]{opacity:.85;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+
+.feedback-banner{
+  position:fixed;left:0;right:0;top:0;
+  display:flex;justify-content:center;padding-top:18px;z-index:40;pointer-events:none;
+}
+.feedback-card{
+  pointer-events:auto;
+  background:var(--white);border-radius:18px;padding:16px 26px;text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+  transform:translateY(-140%);transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+  border:4px solid var(--leaf);
+  max-width:90vw;
+}
+.feedback-card.wrong{border-color:var(--ruby);}
+.feedback-card.show{transform:translateY(0);}
+.feedback-card .fb-title{font-size:24px;margin:0 0 4px;}
+.feedback-card .fb-sub{font-size:15px;font-weight:700;margin:2px 0;}
+.feedback-card .fb-pts{font-size:14px;color:var(--amber-dark);font-weight:800;margin-top:4px;}
+
+.next-row{margin-top:20px;display:flex;justify-content:center;gap:12px;}
+
+/* toast for streak bonus */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:linear-gradient(180deg,var(--gold),var(--amber));
+  color:var(--ink);font-weight:800;padding:12px 22px;border-radius:14px;
+  box-shadow:0 8px 20px rgba(0,0,0,.35);opacity:0;transition:all .3s ease;z-index:60;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ===== RESULT ===== */
+.result-trophy{font-size:70px;margin-bottom:4px;}
+.rank-badge{
+  display:inline-block;padding:10px 22px;border-radius:999px;font-weight:800;font-size:18px;margin:10px 0;
+  border:3px solid var(--amber-dark);background:linear-gradient(180deg,var(--gold),var(--amber));color:var(--ink);
+  animation:pop .4s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes pop{from{transform:scale(0);}to{transform:scale(1);}}
+.stars{font-size:30px;letter-spacing:4px;margin:6px 0 12px;}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin:16px 0;}
+.result-cell{background:rgba(0,0,0,.06);border-radius:14px;padding:12px;text-align:center;}
+.result-cell .num{font-size:24px;font-weight:800;}
+.result-cell .lbl{font-size:11px;opacity:.7;letter-spacing:1px;}
+.result-actions{display:flex;flex-direction:column;gap:12px;width:100%;max-width:360px;margin-top:6px;}
+
+/* ===== MISTAKES ===== */
+.mistake-list{width:100%;display:flex;flex-direction:column;gap:8px;margin:14px 0;max-height:50vh;overflow-y:auto;}
+.mistake-row{
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(0,0,0,.06);border-radius:12px;padding:10px 14px;font-weight:700;
+}
+.mistake-row .m-v1{color:var(--jungle-mid);}
+.mistake-row .m-arrow{opacity:.5;margin:0 8px;}
+.mistake-row .m-v2{color:var(--ruby-dark);}
+
+/* ===== FLASHCARDS ===== */
+.flash-progress{color:var(--sky);font-weight:700;margin-bottom:10px;}
+.flashcard{
+  width:100%;max-width:420px;min-height:220px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;
+}
+.flash-label{font-size:12px;letter-spacing:2px;opacity:.6;font-weight:800;}
+.flash-word{font-size:clamp(38px,9vw,56px);}
+.flash-word.v2{color:var(--leaf);}
+.flash-controls{display:flex;gap:12px;margin-top:18px;align-items:center;}
+.flash-star{font-size:26px;background:none;border:none;}
+
+.footer-note{margin-top:30px;color:rgba(255,255,255,.5);font-size:12px;text-align:center;}
+
+#confetti-container{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:70;}
+.confetti-piece{position:absolute;top:-20px;width:10px;height:14px;opacity:.9;animation:confetti-fall linear forwards;}
+@keyframes confetti-fall{
+  to{transform:translateY(110vh) rotate(540deg);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div id="confetti-container"></div>
+
+<!-- ================= HOME ================= -->
+<section class="screen active" id="screen-home">
+  <div class="container">
+    <div class="eyebrow">GRADE 4 ENGLISH</div>
+    <div class="home-title">
+      <span class="big">🚀 V1 → V2</span>
+      <span class="sub">PAST SIMPLE ADVENTURE</span>
+    </div>
+    <div class="home-grade">🧭 Chuyến phiêu lưu Quá khứ đơn</div>
+    <div class="compass" aria-hidden="true">🧭</div>
+    <div class="badge-100">🏆 100 VERBS CHALLENGE</div>
+    <nav class="menu">
+      <button class="btn" id="btn-start">▶️ START GAME</button>
+      <button class="btn secondary" id="btn-learn">📚 LEARN VERBS</button>
+      <button class="btn secondary" id="btn-levelmap">🗺️ LEVEL MAP</button>
+      <button class="btn ghost" id="btn-myscore">🏆 MY SCORE</button>
+      <button class="btn ghost" id="btn-howto">❓ HOW TO PLAY</button>
+    </nav>
+    <div class="footer-note">🔊 Bật loa để nghe hiệu ứng âm thanh</div>
+  </div>
+</section>
+
+<!-- ================= SETUP (Quick Quiz) ================= -->
+<section class="screen" id="screen-setup">
+  <div class="container">
+    <div class="topbar"><button class="btn ghost small" id="setup-home">🏠 HOME</button><span></span></div>
+    <h2 class="setup-title">🎯 QUICK QUIZ SETUP</h2>
+    <div class="parchment" style="width:100%;max-width:460px;">
+      <p style="text-align:center;font-weight:700;margin-top:0;">HOW MANY QUESTIONS?</p>
+      <div class="pill-row" id="pill-count">
+        <button class="pill" data-count="10">10</button>
+        <button class="pill" data-count="20">20</button>
+        <button class="pill active" data-count="30">30</button>
+        <button class="pill" data-count="50">50</button>
+        <button class="pill" data-count="100">100</button>
+      </div>
+    </div>
+    <div class="toggle-row" style="margin-top:16px;">
+      <span>🎲 RANDOM ORDER</span>
+      <button class="switch on" id="toggle-random"></button>
+    </div>
+    <div class="toggle-row">
+      <span>🔊 SOUND</span>
+      <button class="switch on" id="toggle-sound-setup"></button>
+    </div>
+    <button class="btn" style="margin-top:20px;max-width:420px;" id="setup-go">LET'S GO! 🚀</button>
+  </div>
+</section>
+
+<!-- ================= LEVEL MAP ================= -->
+<section class="screen" id="screen-levelmap">
+  <div class="container">
+    <div class="topbar"><button class="btn ghost small" id="lvl-home">🏠 HOME</button><span></span></div>
+    <h2 class="setup-title">🗺️ ADVENTURE MAP</h2>
+    <div class="level-path">
+      <div class="level-node" style="background:var(--gold);"><div class="lv-icon">🏁</div><div class="lv-text"><b>START</b><span>Bắt đầu hành trình</span></div></div>
+      <div class="level-connector"></div>
+      <div class="level-node" data-level="1"><div class="lv-icon">🟢</div><div class="lv-text"><b>LEVEL 1</b><span>Regular Verbs 1–25</span></div></div>
+      <div class="level-connector"></div>
+      <div class="level-node" data-level="2"><div class="lv-icon">🔵</div><div class="lv-text"><b>LEVEL 2</b><span>Regular Verbs 26–50</span></div></div>
+      <div class="level-connector"></div>
+      <div class="level-node" data-level="3"><div class="lv-icon">🟠</div><div class="lv-text"><b>LEVEL 3</b><span>Irregular Verbs 51–75</span></div></div>
+      <div class="level-connector"></div>
+      <div class="level-node" data-level="4"><div class="lv-icon">🔴</div><div class="lv-text"><b>LEVEL 4</b><span>Irregular Verbs 76–100</span></div></div>
+      <div class="level-connector"></div>
+      <div class="level-node boss" data-level="boss"><div class="lv-icon">🐉</div><div class="lv-text"><b>FINAL BOSS</b><span>10 câu ngẫu nhiên · Thử thách!</span></div></div>
+      <div class="level-connector"></div>
+      <div class="level-node" style="background:linear-gradient(180deg,#fff2cf,var(--gold));"><div class="lv-icon">🏆</div><div class="lv-text"><b>MASTER</b><span>Chinh phục V2!</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="screen" id="screen-quiz">
+  <div class="container">
+    <div class="quiz-header">
+      <button class="btn ghost small" id="quiz-home">🏠</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div class="stat-chip">⭐ <span id="hud-score">0</span></div>
+        <div class="stat-chip" id="hud-streak-chip">🔥 <span id="hud-streak">0</span></div>
+        <div class="stat-chip hearts" id="hud-hearts">❤️❤️❤️</div>
+      </div>
+      <button class="btn ghost small" id="quiz-sound">🔊</button>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-text" id="progress-text">QUESTION 1 / 30</div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill" style="width:0%;"></div></div>
+    </div>
+    <div class="parchment qcard">
+      <span class="qtype-badge regular" id="qtype-badge">REGULAR VERB</span>
+      <div class="qword" id="qword">PLAY</div>
+      <div class="qarrow">→ ?</div>
+      <div class="options-grid" id="options-grid"></div>
+    </div>
+    <div class="next-row hidden" id="next-row">
+      <button class="btn secondary" id="btn-next">NEXT ➡️</button>
+    </div>
+  </div>
+</section>
+
+<!-- feedback banner -->
+<div class="feedback-banner">
+  <div class="feedback-card" id="feedback-card">
+    <div class="fb-title" id="fb-title">🎉 CORRECT!</div>
+    <div class="fb-sub" id="fb-sub">PLAY → PLAYED</div>
+    <div class="fb-pts" id="fb-pts">⭐ +10 POINTS</div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- ================= GAME OVER ================= -->
+<div class="modal-overlay hidden" id="modal-gameover">
+  <div class="parchment modal">
+    <h2>😢 GAME OVER</h2>
+    <p style="text-align:center;">Bạn đã hết tim rồi! Cùng ôn lại và thử lại nhé.</p>
+    <div class="result-actions">
+      <button class="btn" id="go-tryagain">🔄 TRY AGAIN</button>
+      <button class="btn secondary" id="go-review">📚 REVIEW MISTAKES</button>
+      <button class="btn ghost" id="go-home">🏠 HOME</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= RESULT ================= -->
+<section class="screen" id="screen-result">
+  <div class="container">
+    <div class="parchment" style="text-align:center;max-width:460px;">
+      <div class="result-trophy">🏆</div>
+      <h2 style="margin:0;">GREAT JOB!</h2>
+      <div class="rank-badge" id="rank-badge">🥇 V2 HERO</div>
+      <div class="stars" id="star-rating">⭐⭐⭐⭐</div>
+      <div class="result-grid">
+        <div class="result-cell"><div class="num" id="res-score">0</div><div class="lbl">SCORE</div></div>
+        <div class="result-cell"><div class="num" id="res-correct">0/0</div><div class="lbl">CORRECT</div></div>
+        <div class="result-cell"><div class="num" id="res-wrong">0/0</div><div class="lbl">WRONG</div></div>
+        <div class="result-cell"><div class="num" id="res-accuracy">0%</div><div class="lbl">ACCURACY</div></div>
+        <div class="result-cell"><div class="num" id="res-streak">0 🔥</div><div class="lbl">BEST STREAK</div></div>
+        <div class="result-cell"><div class="num" id="res-time">00:00</div><div class="lbl">TIME</div></div>
+      </div>
+    </div>
+    <div class="result-actions">
+      <button class="btn" id="res-again">🔄 PLAY AGAIN</button>
+      <button class="btn secondary hidden" id="res-mistakes">📚 REVIEW MISTAKES</button>
+      <button class="btn ghost" id="res-home">🏠 HOME</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MISTAKES ================= -->
+<section class="screen" id="screen-mistakes">
+  <div class="container">
+    <div class="topbar"><button class="btn ghost small" id="mist-home">🏠 HOME</button><span></span></div>
+    <h2 class="setup-title">📕 MY MISTAKES</h2>
+    <div class="parchment" style="width:100%;">
+      <div class="mistake-list" id="mistake-list"></div>
+    </div>
+    <button class="btn" style="margin-top:18px;max-width:360px;" id="mist-practice">🔄 PRACTICE AGAIN</button>
+  </div>
+</section>
+
+<!-- ================= FLASHCARDS ================= -->
+<section class="screen" id="screen-flash">
+  <div class="container">
+    <div class="topbar"><button class="btn ghost small" id="flash-home">🏠 HOME</button>
+      <button class="flash-star" id="flash-mark" title="Mark as learned">☆</button>
+    </div>
+    <h2 class="setup-title">📚 LEARN V1 → V2</h2>
+    <div class="flash-progress" id="flash-progress">Card 1 / 100 · Learned: 0</div>
+    <div class="parchment flashcard" id="flashcard">
+      <div class="flash-label">FRONT · TAP TO REVEAL</div>
+      <div class="flash-word" id="flash-front">GO</div>
+      <button class="btn small" id="flash-reveal">SHOW V2</button>
+      <div class="flash-word v2 hidden" id="flash-back">WENT</div>
+    </div>
+    <div class="flash-controls">
+      <button class="btn ghost small" id="flash-prev">⬅️ PREV</button>
+      <button class="btn ghost small" id="flash-next">NEXT ➡️</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODALS: HOWTO / MYSCORE ================= -->
+<div class="modal-overlay hidden" id="modal-howto">
+  <div class="parchment modal">
+    <h2>🎯 HOW TO PLAY</h2>
+    <p class="howto-line"><b>V1</b> = Verb 1 (nguyên mẫu) &nbsp; <b>V2</b> = Past Simple (quá khứ đơn)</p>
+    <p class="howto-line">Ví dụ:</p>
+    <span class="howto-example">play → played</span><span class="howto-example">go → went</span>
+    <p class="howto-line">Nhiệm vụ: Chọn đúng dạng <b>V2</b> của động từ <b>V1</b> được hiển thị.</p>
+    <p class="howto-line">✅ Mỗi câu đúng: <b>⭐ +10 điểm</b><br>❌ Mỗi câu sai: không cộng điểm, mất 1 ❤️</p>
+    <p class="howto-line">🔥 Trả lời đúng liên tiếp để nhận <b>Streak Bonus</b>! 🏆 Hoàn thành Level để nhận Confetti ăn mừng!</p>
+    <p class="howto-line">⌨️ Có thể dùng phím <b>1-2-3-4</b> để chọn đáp án, <b>Enter</b> để tiếp tục.</p>
+    <div class="modal-close-row"><button class="btn" id="howto-close">LET'S GO! 🚀</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="modal-myscore">
+  <div class="parchment modal">
+    <h2>📊 MY PROGRESS</h2>
+    <div class="score-grid">
+      <div class="score-cell"><div class="num" id="ms-high">0</div><div class="lbl">HIGH SCORE</div></div>
+      <div class="score-cell"><div class="num" id="ms-streak">0</div><div class="lbl">BEST STREAK</div></div>
+      <div class="score-cell"><div class="num" id="ms-games">0</div><div class="lbl">TOTAL GAMES</div></div>
+      <div class="score-cell"><div class="num" id="ms-accuracy">0%</div><div class="lbl">ACCURACY</div></div>
+      <div class="score-cell"><div class="num" id="ms-correct">0</div><div class="lbl">TOTAL CORRECT</div></div>
+      <div class="score-cell"><div class="num" id="ms-wrong">0</div><div class="lbl">TOTAL WRONG</div></div>
+    </div>
+    <div class="modal-close-row" style="gap:10px;">
+      <button class="btn danger small" id="ms-reset">RESET DATA</button>
+      <button class="btn small" id="ms-close">CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============ QUESTION BANK (100 verified questions) ============ */
+const QUESTION_BANK = [{"id": 1, "v1": "play", "options": ["playing", "played", "playyed", "play"], "answer": "played", "type": "regular"}, {"id": 2, "v1": "watch", "options": ["watching", "watchhed", "watched", "watch"], "answer": "watched", "type": "regular"}, {"id": 3, "v1": "walk", "options": ["walking", "walkked", "walked", "walk"], "answer": "walked", "type": "regular"}, {"id": 4, "v1": "talk", "options": ["talked", "talkked", "talking", "talk"], "answer": "talked", "type": "regular"}, {"id": 5, "v1": "listen", "options": ["listenned", "listened", "listening", "listen"], "answer": "listened", "type": "regular"}, {"id": 6, "v1": "clean", "options": ["cleaning", "cleaned", "cleanned", "clean"], "answer": "cleaned", "type": "regular"}, {"id": 7, "v1": "cook", "options": ["cooked", "cookked", "cook", "cooking"], "answer": "cooked", "type": "regular"}, {"id": 8, "v1": "wash", "options": ["washhed", "wash", "washed", "washing"], "answer": "washed", "type": "regular"}, {"id": 9, "v1": "help", "options": ["helpped", "help", "helped", "helping"], "answer": "helped", "type": "regular"}, {"id": 10, "v1": "want", "options": ["want", "wanted", "wantted", "wanting"], "answer": "wanted", "type": "regular"}, {"id": 11, "v1": "need", "options": ["need", "needed", "needded", "needing"], "answer": "needed", "type": "regular"}, {"id": 12, "v1": "visit", "options": ["visited", "visitted", "visit", "visiting"], "answer": "visited", "type": "regular"}, {"id": 13, "v1": "finish", "options": ["finished", "finishing", "finish", "finishhed"], "answer": "finished", "type": "regular"}, {"id": 14, "v1": "start", "options": ["start", "starting", "started", "startted"], "answer": "started", "type": "regular"}, {"id": 15, "v1": "stop", "options": ["stop", "stoping", "stopped", "stoped"], "answer": "stopped", "type": "regular"}, {"id": 16, "v1": "plan", "options": ["plan", "planned", "planing", "planed"], "answer": "planned", "type": "regular"}, {"id": 17, "v1": "stay", "options": ["stayed", "stay", "staying", "stayyed"], "answer": "stayed", "type": "regular"}, {"id": 18, "v1": "study", "options": ["studied", "studying", "study", "studyed"], "answer": "studied", "type": "regular"}, {"id": 19, "v1": "try", "options": ["trying", "tryed", "try", "tried"], "answer": "tried", "type": "regular"}, {"id": 20, "v1": "cry", "options": ["cry", "crying", "cryed", "cried"], "answer": "cried", "type": "regular"}, {"id": 21, "v1": "carry", "options": ["carry", "carrying", "carryed", "carried"], "answer": "carried", "type": "regular"}, {"id": 22, "v1": "hurry", "options": ["hurryed", "hurry", "hurrying", "hurried"], "answer": "hurried", "type": "regular"}, {"id": 23, "v1": "live", "options": ["liveed", "live", "living", "lived"], "answer": "lived", "type": "regular"}, {"id": 24, "v1": "like", "options": ["liking", "likeed", "like", "liked"], "answer": "liked", "type": "regular"}, {"id": 25, "v1": "love", "options": ["loving", "loveed", "love", "loved"], "answer": "loved", "type": "regular"}, {"id": 26, "v1": "dance", "options": ["danceed", "dancing", "danced", "dance"], "answer": "danced", "type": "regular"}, {"id": 27, "v1": "smile", "options": ["smiling", "smileed", "smiled", "smile"], "answer": "smiled", "type": "regular"}, {"id": 28, "v1": "close", "options": ["closed", "closeed", "closing", "close"], "answer": "closed", "type": "regular"}, {"id": 29, "v1": "move", "options": ["moveed", "moved", "moving", "move"], "answer": "moved", "type": "regular"}, {"id": 30, "v1": "use", "options": ["using", "used", "useed", "use"], "answer": "used", "type": "regular"}, {"id": 31, "v1": "arrive", "options": ["arriving", "arrived", "arriveed", "arrive"], "answer": "arrived", "type": "regular"}, {"id": 32, "v1": "decide", "options": ["decideed", "decide", "decided", "deciding"], "answer": "decided", "type": "regular"}, {"id": 33, "v1": "invite", "options": ["inviteed", "invite", "invited", "inviting"], "answer": "invited", "type": "regular"}, {"id": 34, "v1": "open", "options": ["open", "opened", "openned", "opening"], "answer": "opened", "type": "regular"}, {"id": 35, "v1": "turn", "options": ["turn", "turned", "turnned", "turning"], "answer": "turned", "type": "regular"}, {"id": 36, "v1": "jump", "options": ["jumped", "jumpped", "jump", "jumping"], "answer": "jumped", "type": "regular"}, {"id": 37, "v1": "climb", "options": ["climbed", "climbbed", "climb", "climbing"], "answer": "climbed", "type": "regular"}, {"id": 38, "v1": "kick", "options": ["kicking", "kick", "kicked", "kickked"], "answer": "kicked", "type": "regular"}, {"id": 39, "v1": "pull", "options": ["pull", "pulling", "pulled", "pullled"], "answer": "pulled", "type": "regular"}, {"id": 40, "v1": "push", "options": ["push", "pushed", "pushing", "pushhed"], "answer": "pushed", "type": "regular"}, {"id": 41, "v1": "paint", "options": ["painted", "paint", "painting", "paintted"], "answer": "painted", "type": "regular"}, {"id": 42, "v1": "brush", "options": ["brushed", "brushing", "brush", "brushhed"], "answer": "brushed", "type": "regular"}, {"id": 43, "v1": "wait", "options": ["waited", "waiting", "wait", "waitted"], "answer": "waited", "type": "regular"}, {"id": 44, "v1": "ask", "options": ["ask", "asking", "askked", "asked"], "answer": "asked", "type": "regular"}, {"id": 45, "v1": "answer", "options": ["answer", "answering", "answerred", "answered"], "answer": "answered", "type": "regular"}, {"id": 46, "v1": "call", "options": ["callled", "call", "calling", "called"], "answer": "called", "type": "regular"}, {"id": 47, "v1": "count", "options": ["countted", "count", "counting", "counted"], "answer": "counted", "type": "regular"}, {"id": 48, "v1": "fix", "options": ["fixxed", "fix", "fixing", "fixed"], "answer": "fixed", "type": "regular"}, {"id": 49, "v1": "fill", "options": ["filling", "fillled", "fill", "filled"], "answer": "filled", "type": "regular"}, {"id": 50, "v1": "laugh", "options": ["laughing", "laughhed", "laugh", "laughed"], "answer": "laughed", "type": "regular"}, {"id": 51, "v1": "go", "options": ["goed", "made", "went", "go"], "answer": "went", "type": "irregular"}, {"id": 52, "v1": "do", "options": ["doed", "took", "did", "do"], "answer": "did", "type": "irregular"}, {"id": 53, "v1": "have", "options": ["had", "gave", "haved", "have"], "answer": "had", "type": "irregular"}, {"id": 54, "v1": "eat", "options": ["got", "ate", "eated", "eat"], "answer": "ate", "type": "irregular"}, {"id": 55, "v1": "drink", "options": ["drinked", "drank", "wrote", "drink"], "answer": "drank", "type": "irregular"}, {"id": 56, "v1": "see", "options": ["saw", "seed", "understood", "see"], "answer": "saw", "type": "irregular"}, {"id": 57, "v1": "come", "options": ["sang", "come", "came", "comed"], "answer": "came", "type": "irregular"}, {"id": 58, "v1": "make", "options": ["make", "ran", "made", "maked"], "answer": "made", "type": "irregular"}, {"id": 59, "v1": "take", "options": ["take", "took", "swam", "taked"], "answer": "took", "type": "irregular"}, {"id": 60, "v1": "give", "options": ["give", "gave", "sat", "gived"], "answer": "gave", "type": "irregular"}, {"id": 61, "v1": "get", "options": ["got", "stood", "get", "geted"], "answer": "got", "type": "irregular"}, {"id": 62, "v1": "write", "options": ["wrote", "slept", "write", "writed"], "answer": "wrote", "type": "irregular"}, {"id": 63, "v1": "understand", "options": ["understand", "understanded", "understood", "spoke"], "answer": "understood", "type": "irregular"}, {"id": 64, "v1": "sing", "options": ["sing", "singed", "sang", "bought"], "answer": "sang", "type": "irregular"}, {"id": 65, "v1": "run", "options": ["run", "ran", "runed", "brought"], "answer": "ran", "type": "irregular"}, {"id": 66, "v1": "swim", "options": ["swam", "swim", "swimed", "thought"], "answer": "swam", "type": "irregular"}, {"id": 67, "v1": "sit", "options": ["sat", "sited", "sit", "taught"], "answer": "sat", "type": "irregular"}, {"id": 68, "v1": "stand", "options": ["standed", "stood", "stand", "caught"], "answer": "stood", "type": "irregular"}, {"id": 69, "v1": "sleep", "options": ["sleep", "sleeped", "flew", "slept"], "answer": "slept", "type": "irregular"}, {"id": 70, "v1": "speak", "options": ["speak", "speaked", "drew", "spoke"], "answer": "spoke", "type": "irregular"}, {"id": 71, "v1": "buy", "options": ["grew", "buy", "buyed", "bought"], "answer": "bought", "type": "irregular"}, {"id": 72, "v1": "bring", "options": ["knew", "bring", "bringed", "brought"], "answer": "brought", "type": "irregular"}, {"id": 73, "v1": "think", "options": ["thinked", "threw", "think", "thought"], "answer": "thought", "type": "irregular"}, {"id": 74, "v1": "teach", "options": ["teached", "fell", "teach", "taught"], "answer": "taught", "type": "irregular"}, {"id": 75, "v1": "catch", "options": ["catch", "catched", "told", "caught"], "answer": "caught", "type": "irregular"}, {"id": 76, "v1": "fly", "options": ["flyed", "sold", "flew", "fly"], "answer": "flew", "type": "irregular"}, {"id": 77, "v1": "draw", "options": ["drew", "found", "drawed", "draw"], "answer": "drew", "type": "irregular"}, {"id": 78, "v1": "grow", "options": ["felt", "grew", "growed", "grow"], "answer": "grew", "type": "irregular"}, {"id": 79, "v1": "know", "options": ["knowed", "knew", "kept", "know"], "answer": "knew", "type": "irregular"}, {"id": 80, "v1": "throw", "options": ["threw", "throwed", "left", "throw"], "answer": "threw", "type": "irregular"}, {"id": 81, "v1": "fall", "options": ["falled", "met", "fell", "fall"], "answer": "fell", "type": "irregular"}, {"id": 82, "v1": "tell", "options": ["sent", "tell", "told", "telled"], "answer": "told", "type": "irregular"}, {"id": 83, "v1": "sell", "options": ["sell", "sold", "spent", "selled"], "answer": "sold", "type": "irregular"}, {"id": 84, "v1": "find", "options": ["find", "found", "built", "finded"], "answer": "found", "type": "irregular"}, {"id": 85, "v1": "feel", "options": ["felt", "broke", "feel", "feeled"], "answer": "felt", "type": "irregular"}, {"id": 86, "v1": "keep", "options": ["kept", "wore", "keep", "keeped"], "answer": "kept", "type": "irregular"}, {"id": 87, "v1": "leave", "options": ["won", "leave", "left", "leaved"], "answer": "left", "type": "irregular"}, {"id": 88, "v1": "meet", "options": ["meet", "meeted", "met", "began"], "answer": "met", "type": "irregular"}, {"id": 89, "v1": "send", "options": ["send", "sent", "sended", "drove"], "answer": "sent", "type": "irregular"}, {"id": 90, "v1": "spend", "options": ["spent", "spend", "spended", "rode"], "answer": "spent", "type": "irregular"}, {"id": 91, "v1": "build", "options": ["built", "builded", "build", "hid"], "answer": "built", "type": "irregular"}, {"id": 92, "v1": "break", "options": ["broke", "breaked", "break", "held"], "answer": "broke", "type": "irregular"}, {"id": 93, "v1": "wear", "options": ["wear", "weared", "wore", "lost"], "answer": "wore", "type": "irregular"}, {"id": 94, "v1": "win", "options": ["win", "wined", "won", "went"], "answer": "won", "type": "irregular"}, {"id": 95, "v1": "begin", "options": ["did", "begin", "begined", "began"], "answer": "began", "type": "irregular"}, {"id": 96, "v1": "drive", "options": ["had", "drive", "drived", "drove"], "answer": "drove", "type": "irregular"}, {"id": 97, "v1": "ride", "options": ["ate", "rided", "ride", "rode"], "answer": "rode", "type": "irregular"}, {"id": 98, "v1": "hide", "options": ["hided", "drank", "hide", "hid"], "answer": "hid", "type": "irregular"}, {"id": 99, "v1": "hold", "options": ["hold", "holded", "saw", "held"], "answer": "held", "type": "irregular"}, {"id": 100, "v1": "lose", "options": ["losed", "lose", "came", "lost"], "answer": "lost", "type": "irregular"}];
+
+/* ============ STATE ============ */
+const state = {
+  score:0, streak:0, bestStreak:0, lives:3,
+  queue:[], index:0, correctCount:0, wrongCount:0,
+  wrongAnswers:[], startTime:0, answered:false,
+  soundOn:true, source:'quick', currentQType:'',
+};
+
+const flashState = { index:0, revealed:false, learned:new Set(JSON.parse(localStorage.getItem('v1v2_learned')||'[]')) };
+
+/* ============ UTIL ============ */
+function $(id){return document.getElementById(id);}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function openModal(id){$(id).classList.remove('hidden');}
+function closeModal(id){$(id).classList.add('hidden');}
+function pad2(n){return n<10?'0'+n:''+n;}
+
+/* ============ SOUND (Web Audio API) ============ */
+let actx = null;
+function ac(){ if(!actx){ try{ actx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ actx=null; } } return actx; }
+function tone(freq,dur,type,delay,vol){
+  if(!state.soundOn) return;
+  const ctx = ac(); if(!ctx) return;
+  const t0 = ctx.currentTime + (delay||0);
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type||'sine';
+  osc.frequency.setValueAtTime(freq,t0);
+  gain.gain.setValueAtTime(0,t0);
+  gain.gain.linearRampToValueAtTime(vol||0.15,t0+0.02);
+  gain.gain.exponentialRampToValueAtTime(0.001,t0+dur);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(t0); osc.stop(t0+dur+0.02);
+}
+function sndClick(){ tone(520,0.08,'square',0,0.08); }
+function sndCorrect(){ tone(523.25,0.12,'triangle',0,0.15); tone(659.25,0.14,'triangle',0.08,0.15); tone(783.99,0.2,'triangle',0.16,0.15); }
+function sndWrong(){ tone(180,0.28,'sawtooth',0,0.12); }
+function sndLevel(){ [523,659,784,1046].forEach((f,i)=>tone(f,0.18,'triangle',i*0.09,0.14)); }
+function sndVictory(){ [523,659,784,1046,1318].forEach((f,i)=>tone(f,0.22,'triangle',i*0.1,0.16)); }
+
+/* ============ CONFETTI ============ */
+const CONFETTI_COLORS = ['#ffc94a','#e8871e','#2f9e6f','#6bd39a','#d64550','#fffaf0'];
+function confettiBurst(n){
+  const wrap = $('confetti-container');
+  for(let i=0;i<(n||36);i++){
+    const p = document.createElement('div');
+    p.className='confetti-piece';
+    p.style.left = Math.random()*100+'vw';
+    p.style.background = CONFETTI_COLORS[Math.floor(Math.random()*CONFETTI_COLORS.length)];
+    p.style.animationDuration = (1.6+Math.random()*1.4)+'s';
+    p.style.borderRadius = Math.random()>0.5 ? '50%':'2px';
+    wrap.appendChild(p);
+    setTimeout(()=>p.remove(), 3200);
+  }
+}
+
+/* ============ TOAST ============ */
+let toastTimer=null;
+function showToast(msg){
+  const t = $('toast'); t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+/* ============ LOCAL STORAGE STATS ============ */
+function getStat(key,def){ const v = localStorage.getItem(key); return v===null? def : Number(v); }
+function saveGameStats(){
+  const highScore = Math.max(getStat('v1v2_highScore',0), state.score);
+  const bestStreak = Math.max(getStat('v1v2_bestStreak',0), state.bestStreak);
+  const totalGames = getStat('v1v2_totalGames',0) + 1;
+  const totalCorrect = getStat('v1v2_totalCorrect',0) + state.correctCount;
+  const totalWrong = getStat('v1v2_totalWrong',0) + state.wrongCount;
+  localStorage.setItem('v1v2_highScore', highScore);
+  localStorage.setItem('v1v2_bestStreak', bestStreak);
+  localStorage.setItem('v1v2_totalGames', totalGames);
+  localStorage.setItem('v1v2_totalCorrect', totalCorrect);
+  localStorage.setItem('v1v2_totalWrong', totalWrong);
+}
+function renderMyScore(){
+  const c = getStat('v1v2_totalCorrect',0), w = getStat('v1v2_totalWrong',0);
+  const acc = (c+w)>0 ? Math.round(c/(c+w)*100) : 0;
+  $('ms-high').textContent = getStat('v1v2_highScore',0);
+  $('ms-streak').textContent = getStat('v1v2_bestStreak',0);
+  $('ms-games').textContent = getStat('v1v2_totalGames',0);
+  $('ms-accuracy').textContent = acc+'%';
+  $('ms-correct').textContent = c;
+  $('ms-wrong').textContent = w;
+}
+
+/* ============ QUIZ FLOW ============ */
+function prepQuestion(q){
+  return { id:q.id, v1:q.v1, type:q.type, answer:q.answer, options:shuffle(q.options) };
+}
+function startQuiz(rawList, randomizeOrder){
+  state.score=0; state.streak=0; state.bestStreak=0; state.lives=3;
+  state.index=0; state.correctCount=0; state.wrongCount=0; state.wrongAnswers=[];
+  state.startTime = Date.now(); state.answered=false;
+  let list = randomizeOrder ? shuffle(rawList) : rawList.slice();
+  state.queue = list.map(prepQuestion);
+  updateHud();
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+function updateHud(){
+  $('hud-score').textContent = state.score;
+  $('hud-streak').textContent = state.streak;
+  const hearts = ['❤️','❤️','❤️'].map((h,i)=> i < state.lives ? '❤️' : '🖤').join('');
+  $('hud-hearts').innerHTML = hearts;
+}
+function renderQuestion(){
+  state.answered = false;
+  const total = state.queue.length;
+  const q = state.queue[state.index];
+  $('progress-text').textContent = 'QUESTION '+(state.index+1)+' / '+total;
+  $('progress-fill').style.width = Math.round((state.index)/total*100)+'%';
+  const badge = $('qtype-badge');
+  if(q.type==='regular'){ badge.textContent='REGULAR VERB'; badge.className='qtype-badge regular'; }
+  else { badge.textContent='IRREGULAR VERB'; badge.className='qtype-badge irregular'; }
+  $('qword').textContent = q.v1.toUpperCase();
+  const grid = $('options-grid');
+  grid.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.options.forEach((opt,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = '<span class="opt-letter">'+letters[i]+'</span><span>'+opt+'</span>';
+    btn.addEventListener('click', ()=>selectAnswer(opt, btn));
+    grid.appendChild(btn);
+  });
+  $('next-row').classList.add('hidden');
+}
+function selectAnswer(opt, btnEl){
+  if(state.answered) return;
+  state.answered = true;
+  sndClick();
+  const q = state.queue[state.index];
+  const buttons = Array.from(document.querySelectorAll('.opt-btn'));
+  buttons.forEach(b=>b.setAttribute('disabled','true'));
+  const isCorrect = opt === q.answer;
+  buttons.forEach(b=>{
+    const txt = b.querySelector('span:last-child').textContent;
+    if(txt === q.answer) b.classList.add('correct');
+    else if(b===btnEl && !isCorrect) b.classList.add('wrong');
+  });
+  if(isCorrect){
+    state.score += 10; state.correctCount++;
+    state.streak++;
+    if(state.streak > state.bestStreak) state.bestStreak = state.streak;
+    sndCorrect();
+    showFeedback(true, q.v1, q.answer, 10);
+    checkStreakBonus();
+  } else {
+    state.wrongCount++;
+    state.streak = 0;
+    state.wrongAnswers.push({v1:q.v1, answer:q.answer});
+    sndWrong();
+    showFeedback(false, q.v1, q.answer, 0);
+    loseLife();
+  }
+  updateHud();
+  $('progress-fill').style.width = Math.round((state.index+1)/state.queue.length*100)+'%';
+  $('next-row').classList.remove('hidden');
+  if(state.lives > 0){
+    setTimeout(()=>{ if(state.answered) autoAdvance(); }, 1400);
+  }
+}
+let advanced=false;
+function autoAdvance(){
+  if(advanced) return; advanced=true;
+  nextQuestion();
+}
+function nextQuestion(){
+  advanced=false;
+  if(state.lives<=0) return;
+  state.index++;
+  if(state.index >= state.queue.length){
+    finishQuiz();
+  } else {
+    renderQuestion();
+  }
+}
+function showFeedback(correct, v1, v2, pts){
+  const card = $('feedback-card');
+  card.className = 'feedback-card show' + (correct?'':' wrong');
+  $('fb-title').textContent = correct ? '🎉 CORRECT!' : '❌ NOT QUITE!';
+  $('fb-sub').textContent = v1.toUpperCase()+' → '+v2.toUpperCase();
+  $('fb-pts').textContent = correct ? ('⭐ +'+pts+' POINTS') : ('Correct answer: '+v2.toUpperCase());
+  setTimeout(()=>{ card.classList.remove('show'); }, 1200);
+}
+function checkStreakBonus(){
+  if(state.streak===5){ state.score+=20; showToast('🔥🔥 5 STREAK! +20 BONUS'); confettiBurst(24); }
+  else if(state.streak===10){ state.score+=50; showToast('🔥🔥🔥 AMAZING! 10 STREAK +50 BONUS'); confettiBurst(50); sndVictory(); }
+  else if(state.streak>10 && state.streak%10===0){ state.score+=50; showToast('🔥 STREAK '+state.streak+'! +50 BONUS'); confettiBurst(40); }
+}
+function loseLife(){
+  state.lives--;
+  updateHud();
+  if(state.lives<=0){
+    setTimeout(()=>{ openModal('modal-gameover'); }, 1300);
+  }
+}
+function finishQuiz(){
+  saveGameStats();
+  const total = state.correctCount + state.wrongCount;
+  const accuracy = total>0 ? Math.round(state.correctCount/total*100) : 0;
+  const elapsed = Math.round((Date.now()-state.startTime)/1000);
+  const mm = pad2(Math.floor(elapsed/60)), ss = pad2(elapsed%60);
+  $('res-score').textContent = state.score;
+  $('res-correct').textContent = state.correctCount+'/'+total;
+  $('res-wrong').textContent = state.wrongCount+'/'+total;
+  $('res-accuracy').textContent = accuracy+'%';
+  $('res-streak').textContent = state.bestStreak+' 🔥';
+  $('res-time').textContent = mm+':'+ss;
+  let rank, stars;
+  if(accuracy>=90){ rank='🏆 V2 MASTER'; stars='⭐⭐⭐⭐⭐'; }
+  else if(accuracy>=80){ rank='🥇 V2 HERO'; stars='⭐⭐⭐⭐'; }
+  else if(accuracy>=70){ rank='🥈 GREAT LEARNER'; stars='⭐⭐⭐'; }
+  else if(accuracy>=50){ rank='🥉 GOOD JOB'; stars='⭐⭐'; }
+  else { rank='🌱 KEEP PRACTICING'; stars='⭐'; }
+  $('rank-badge').textContent = rank;
+  $('star-rating').textContent = stars;
+  $('res-mistakes').classList.toggle('hidden', state.wrongAnswers.length===0);
+  showScreen('screen-result');
+  if(accuracy>=90) { confettiBurst(70); sndVictory(); } else { confettiBurst(30); sndLevel(); }
+}
+function buildMistakeQueue(){
+  const dedup = {};
+  state.wrongAnswers.forEach(w=>{ dedup[w.v1]=w; });
+  return Object.keys(dedup).map(v1=> QUESTION_BANK.find(q=>q.v1===v1) ).filter(Boolean);
+}
+function renderMistakes(){
+  const dedup = {};
+  state.wrongAnswers.forEach(w=>{ dedup[w.v1]=w; });
+  const rows = Object.values(dedup);
+  const list = $('mistake-list');
+  if(rows.length===0){
+    list.innerHTML = '<p style="text-align:center;opacity:.7;">Không có câu sai nào — tuyệt vời! 🎉</p>';
+  } else {
+    list.innerHTML = rows.map(r=>
+      '<div class="mistake-row"><span class="m-v1">'+r.v1.toUpperCase()+'</span><span class="m-arrow">→</span><span class="m-v2">'+r.answer.toUpperCase()+'</span></div>'
+    ).join('');
+  }
+}
+
+/* ============ LEVEL RANGES ============ */
+function levelQuestions(level){
+  if(level==='1') return QUESTION_BANK.filter(q=>q.id>=1 && q.id<=25);
+  if(level==='2') return QUESTION_BANK.filter(q=>q.id>=26 && q.id<=50);
+  if(level==='3') return QUESTION_BANK.filter(q=>q.id>=51 && q.id<=75);
+  if(level==='4') return QUESTION_BANK.filter(q=>q.id>=76 && q.id<=100);
+  if(level==='boss') return shuffle(QUESTION_BANK).slice(0,10);
+  return QUESTION_BANK.slice();
+}
+
+/* ============ FLASHCARDS ============ */
+function renderFlash(){
+  const q = QUESTION_BANK[flashState.index];
+  $('flash-front').textContent = q.v1.toUpperCase();
+  $('flash-back').textContent = q.answer.toUpperCase();
+  $('flash-back').classList.add('hidden');
+  $('flash-reveal').classList.remove('hidden');
+  flashState.revealed = false;
+  $('flash-progress').textContent = 'Card '+(flashState.index+1)+' / '+QUESTION_BANK.length+' · Learned: '+flashState.learned.size;
+  $('flash-mark').textContent = flashState.learned.has(q.id) ? '⭐' : '☆';
+}
+function saveFlashLearned(){
+  localStorage.setItem('v1v2_learned', JSON.stringify(Array.from(flashState.learned)));
+}
+
+/* ============ EVENT WIRING ============ */
+$('btn-start').addEventListener('click', ()=>{ sndClick(); showScreen('screen-setup'); });
+$('btn-learn').addEventListener('click', ()=>{ sndClick(); flashState.index=0; renderFlash(); showScreen('screen-flash'); });
+$('btn-levelmap').addEventListener('click', ()=>{ sndClick(); showScreen('screen-levelmap'); });
+$('btn-myscore').addEventListener('click', ()=>{ sndClick(); renderMyScore(); openModal('modal-myscore'); });
+$('btn-howto').addEventListener('click', ()=>{ sndClick(); openModal('modal-howto'); });
+$('howto-close').addEventListener('click', ()=>{ sndClick(); closeModal('modal-howto'); });
+$('ms-close').addEventListener('click', ()=>{ closeModal('modal-myscore'); });
+$('ms-reset').addEventListener('click', ()=>{
+  if(confirm('Bạn có chắc muốn xoá toàn bộ dữ liệu tiến độ đã lưu không?')){
+    ['v1v2_highScore','v1v2_bestStreak','v1v2_totalGames','v1v2_totalCorrect','v1v2_totalWrong','v1v2_learned'].forEach(k=>localStorage.removeItem(k));
+    renderMyScore();
+  }
+});
+
+/* setup screen */
+let setupCount = 30, setupRandom = true;
+document.querySelectorAll('#pill-count .pill').forEach(p=>{
+  p.addEventListener('click', ()=>{
+    document.querySelectorAll('#pill-count .pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+    setupCount = Number(p.dataset.count);
+  });
+});
+$('toggle-random').addEventListener('click', function(){ this.classList.toggle('on'); setupRandom = this.classList.contains('on'); });
+$('toggle-sound-setup').addEventListener('click', function(){ this.classList.toggle('on'); state.soundOn = this.classList.contains('on'); });
+$('setup-home').addEventListener('click', ()=>showScreen('screen-home'));
+$('setup-go').addEventListener('click', ()=>{
+  sndClick();
+  state.source='quick';
+  const list = setupRandom ? shuffle(QUESTION_BANK).slice(0,setupCount) : QUESTION_BANK.slice(0,setupCount);
+  startQuiz(list, false);
+});
+
+/* level map */
+document.querySelectorAll('.level-node[data-level]').forEach(node=>{
+  node.addEventListener('click', ()=>{
+    sndClick();
+    const lvl = node.dataset.level;
+    state.source='level';
+    startQuiz(levelQuestions(lvl), true);
+  });
+});
+$('lvl-home').addEventListener('click', ()=>showScreen('screen-home'));
+
+/* quiz screen */
+$('quiz-home').addEventListener('click', ()=>{ if(confirm('Thoát trò chơi hiện tại về Trang chủ?')) showScreen('screen-home'); });
+$('quiz-sound').addEventListener('click', function(){
+  state.soundOn = !state.soundOn;
+  this.textContent = state.soundOn ? '🔊' : '🔇';
+});
+$('btn-next').addEventListener('click', ()=>{ sndClick(); autoAdvance(); });
+
+/* game over modal */
+$('go-tryagain').addEventListener('click', ()=>{ closeModal('modal-gameover'); startQuiz(state.queue.map(q=>({id:q.id,v1:q.v1,options:q.options,answer:q.answer,type:q.type})), true); });
+$('go-review').addEventListener('click', ()=>{ closeModal('modal-gameover'); renderMistakes(); showScreen('screen-mistakes'); });
+$('go-home').addEventListener('click', ()=>{ closeModal('modal-gameover'); showScreen('screen-home'); });
+
+/* result screen */
+$('res-again').addEventListener('click', ()=>{
+  sndClick();
+  if(state.source==='quick'){
+    const list = setupRandom ? shuffle(QUESTION_BANK).slice(0,setupCount) : QUESTION_BANK.slice(0,setupCount);
+    startQuiz(list, false);
+  } else {
+    showScreen('screen-levelmap');
+  }
+});
+$('res-mistakes').addEventListener('click', ()=>{ renderMistakes(); showScreen('screen-mistakes'); });
+$('res-home').addEventListener('click', ()=>showScreen('screen-home'));
+
+/* mistakes screen */
+$('mist-home').addEventListener('click', ()=>showScreen('screen-home'));
+$('mist-practice').addEventListener('click', ()=>{
+  const qs = buildMistakeQueue();
+  if(qs.length===0){ showScreen('screen-home'); return; }
+  state.source='mistakes';
+  startQuiz(qs, true);
+});
+
+/* flashcards */
+$('flash-reveal').addEventListener('click', ()=>{
+  sndClick();
+  $('flash-back').classList.remove('hidden');
+  $('flash-reveal').classList.add('hidden');
+});
+$('flash-prev').addEventListener('click', ()=>{
+  sndClick();
+  flashState.index = (flashState.index-1+QUESTION_BANK.length)%QUESTION_BANK.length;
+  renderFlash();
+});
+$('flash-next').addEventListener('click', ()=>{
+  sndClick();
+  flashState.index = (flashState.index+1)%QUESTION_BANK.length;
+  renderFlash();
+});
+$('flash-mark').addEventListener('click', ()=>{
+  const q = QUESTION_BANK[flashState.index];
+  if(flashState.learned.has(q.id)) flashState.learned.delete(q.id); else flashState.learned.add(q.id);
+  saveFlashLearned();
+  renderFlash();
+});
+$('flash-home').addEventListener('click', ()=>showScreen('screen-home'));
+
+/* keyboard support */
+document.addEventListener('keydown', (e)=>{
+  if(!$('screen-quiz').classList.contains('active')) return;
+  if(['1','2','3','4'].includes(e.key) && !state.answered){
+    const idx = Number(e.key)-1;
+    const btns = document.querySelectorAll('.opt-btn');
+    if(btns[idx]) btns[idx].click();
+  } else if(e.key==='Enter' && state.answered){
+    autoAdvance();
+  }
+});
+
+})();
+</script>
+</body>
+</html>
